@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosystem - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0fdf4;
+            color: #064e3b;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .interactive-input {
+            border-bottom: 2px solid #a7f3d0;
+            background: transparent;
+            outline: none;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .interactive-input:focus {
+            border-color: #10b981;
+        }
+
+        .btn-check {
+            background-color: #10b981;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-check:hover {
+            background-color: #059669;
+            transform: scale(1.05);
+        }
+
+        .matching-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1em;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="max-w-5xl mx-auto text-center mb-12">
+        <h1 class="text-4xl md:text-6xl font-bold text-emerald-900 mb-4">Ecosystem</h1>
+        
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-emerald-500">
+                <h2 class="text-xl font-bold mb-2 text-emerald-800">Learning Objectives</h2>
+                <ul class="list-disc list-inside space-y-1 text-emerald-700">
+                    <li>Describe how different organisms co-exist in an ecosystem.</li>
+                    <li>Explain a niche in an ecosystem.</li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-amber-500">
+                <h2 class="text-xl font-bold mb-2 text-amber-800">Key Vocabulary</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-amber-100 px-3 py-1 rounded-full text-sm font-semibold">Habitat</span>
+                    <span class="bg-amber-100 px-3 py-1 rounded-full text-sm font-semibold">Population</span>
+                    <span class="bg-amber-100 px-3 py-1 rounded-full text-sm font-semibold">Ecosystem</span>
+                    <span class="bg-amber-100 px-3 py-1 rounded-full text-sm font-semibold">Niche</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto space-y-16">
+
+        <!-- Section 1: What is an Ecosystem? -->
+        <section class="lesson-card p-8 border-2 border-emerald-100">
+            <h2 class="text-3xl font-bold mb-6 text-emerald-900">What is an Ecosystem?</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-4">
+                    <p class="text-lg text-emerald-800">An ecosystem is a <strong>community of organisms</strong> and their interaction with the living (Biotic) and non-living (Abiotic) parts of the environment.</p>
+                    
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                        <h4 class="font-bold text-emerald-800 mb-2">Can you identify the Abiotic parts?</h4>
+                        <div class="flex flex-wrap gap-2" id="biotic-abiotic-game">
+                            <button onclick="sortItem(this, 'biotic')" class="bg-white px-3 py-1 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition">Bacteria</button>
+                            <button onclick="sortItem(this, 'abiotic')" class="bg-white px-3 py-1 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition">Soil</button>
+                            <button onclick="sortItem(this, 'abiotic')" class="bg-white px-3 py-1 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition">Sunlight</button>
+                            <button onclick="sortItem(this, 'biotic')" class="bg-white px-3 py-1 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition">Birds</button>
+                            <button onclick="sortItem(this, 'abiotic')" class="bg-white px-3 py-1 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition">Water</button>
+                            <button onclick="sortItem(this, 'biotic')" class="bg-white px-3 py-1 rounded-lg border border-emerald-200 hover:bg-emerald-100 transition">Plants</button>
+                        </div>
+                        <p id="sort-feedback" class="mt-3 text-sm font-bold h-4"></p>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <!-- Detailed Vector Illustration of an Ecosystem -->
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-lg shadow-inner rounded-xl bg-sky-50">
+                        <!-- Sky -->
+                        <rect width="400" height="200" fill="#e0f2fe" />
+                        
+                        <!-- Sun -->
+                        <circle cx="350" cy="50" r="25" fill="#facc15" />
+                        <g stroke="#facc15" stroke-width="2">
+                            <line x1="350" y1="15" x2="350" y2="5" />
+                            <line x1="350" y1="85" x2="350" y2="95" />
+                            <line x1="315" y1="50" x2="305" y2="50" />
+                            <line x1="385" y1="50" x2="395" y2="50" />
+                        </g>
+                        
+                        <!-- Clouds -->
+                        <ellipse cx="60" cy="40" rx="20" ry="10" fill="white" />
+                        <ellipse cx="80" cy="45" rx="25" ry="12" fill="white" />
+                        
+                        <!-- Ground Layers -->
+                        <rect x="0" y="200" width="400" height="100" fill="#78350f" /> <!-- Dark Soil -->
+                        <rect x="0" y="200" width="400" height="20" fill="#a16207" /> <!-- Top Soil -->
+                        <rect x="0" y="190" width="400" height="10" fill="#22c55e" /> <!-- Grass -->
+                        
+                        <!-- Tree -->
+                        <rect x="50" y="140" width="15" height="60" fill="#451a03" />
+                        <circle cx="57" cy="110" r="35" fill="#166534" />
+                        <circle cx="40" cy="130" r="25" fill="#15803d" />
+                        <circle cx="75" cy="125" r="25" fill="#15803d" />
+                        
+                        <!-- Pond -->
+                        <ellipse cx="300" cy="220" rx="70" ry="30" fill="#3b82f6" opacity="0.8" />
+                        <!-- Fish silhouette -->
+                        <path d="M280 220 Q290 210 300 220 Q290 230 280 220 L275 225 L275 215 Z" fill="#fb923c" />
+                        
+                        <!-- Animal silhouette -->
+                        <path d="M180 190 L180 170 Q180 160 190 165 L210 170 L210 190" stroke="#713f12" stroke-width="8" fill="none" stroke-linecap="round" />
+                        <circle cx="215" cy="165" r="5" fill="#713f12" />
+                        
+                        <!-- Bird -->
+                        <path d="M230 60 Q240 50 250 60 Q260 50 270 60" stroke="#0f172a" fill="none" stroke-width="2" />
+                        
+                        <!-- Labels -->
+                        <g font-size="10" font-weight="bold" fill="#064e3b">
+                            <text x="320" y="25">Abiotic: Sunlight</text>
+                            <line x1="330" y1="35" x2="350" y2="50" stroke="#064e3b" stroke-width="0.5" />
+                            
+                            <text x="10" y="100">Biotic: Tree</text>
+                            <line x1="40" y1="105" x2="55" y2="110" stroke="#064e3b" stroke-width="0.5" />
+                            
+                            <text x="340" y="260">Abiotic: Water</text>
+                            <line x1="340" y1="250" x2="320" y2="230" stroke="#064e3b" stroke-width="0.5" />
+                            
+                            <text x="10" y="280">Abiotic: Soil</text>
+                            <line x1="40" y1="270" x2="60" y2="250" stroke="#064e3b" stroke-width="0.5" />
+                            
+                            <text x="160" y="150">Biotic: Deer</text>
+                            <line x1="190" y1="155" x2="200" y2="170" stroke="#064e3b" stroke-width="0.5" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Terminologies Matching -->
+        <section class="lesson-card p-8 bg-emerald-50">
+            <h2 class="text-3xl font-bold mb-6 text-center text-emerald-900">Terminologies Matching</h2>
+            <p class="text-center mb-8">Match each term to its correct scientific definition.</p>
+            
+            <div id="matching-container" class="space-y-4 max-w-3xl mx-auto">
+                <!-- Items generated by JS -->
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="checkTerminologies()" class="btn-check">Check Matches</button>
+                <div id="matching-feedback" class="mt-4 font-bold text-lg"></div>
+            </div>
+        </section>
+
+        <!-- Section 3: Ecological Niche -->
+        <section class="lesson-card p-8">
+            <h2 class="text-3xl font-bold mb-6 text-emerald-900">Ecological Niche</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                <div class="space-y-4">
+                    <p>A niche is the <strong>role</strong> an organism plays in its ecosystem. Competition over limited resources often leads organisms to develop unique ways to survive without direct conflict.</p>
+                    <div class="bg-blue-50 p-5 rounded-2xl border border-blue-100">
+                        <h4 class="font-bold text-blue-800 mb-2">Example: Canopy Dwellers</h4>
+                        <p class="text-sm">Sparrows and squirrels both live in the tree canopy, but they co-exist by feeding on different things:</p>
+                        <ul class="list-disc list-inside text-sm mt-2 text-blue-900">
+                            <li><strong>Squirrels:</strong> Feed on acorns.</li>
+                            <li><strong>Sparrows:</strong> Feed on larvae and caterpillars.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-emerald-50 p-6 rounded-2xl border border-emerald-100">
+                    <h4 class="font-bold text-emerald-800 mb-4">Task: Describe the niche of an earthworm</h4>
+                    <textarea id="worm-niche" class="w-full p-4 rounded-xl border border-emerald-200 focus:border-emerald-500 h-32 text-sm" placeholder="Think about what they eat, where they live, and how they help the soil..."></textarea>
+                    <details class="mt-3 cursor-pointer">
+                        <summary class="text-sm font-bold text-emerald-700">View Answer Guide</summary>
+                        <p class="text-xs mt-2 bg-white p-3 rounded-lg border border-emerald-100">Earthworms are decomposers and consumers which feed on dead remains of organisms; they burrow through the soil aerating it and help to enrich the soil when they die.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Investigating an Ecosystem -->
+        <section class="lesson-card p-8 border-2 border-emerald-100">
+            <h2 class="text-3xl font-bold mb-4 text-emerald-900">Investigating an Ecosystem</h2>
+            <p class="mb-6">Sampling is used to get an estimate of species numbers. Common techniques include using a <strong>Quadrat</strong>, <strong>Line Transect</strong>, <strong>Pooters</strong>, or <strong>Pitfall Traps</strong>.</p>
+            
+            <div class="bg-emerald-900 text-white p-6 rounded-2xl mb-8">
+                <h3 class="text-xl font-bold mb-4 text-emerald-300">Case Study: Estimating Daisies</h3>
+                <p class="text-sm mb-4">Students used a <strong>1m² quadrat</strong> to sample daisies in a school field with a total area of <strong>500m²</strong>. They threw the quadrat 10 times at random.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left border-collapse rounded-xl overflow-hidden">
+                        <thead class="bg-emerald-800 text-emerald-200">
+                            <tr>
+                                <th class="p-2 border border-emerald-700">Throw #</th>
+                                <th class="p-2 border border-emerald-700">Daisies/m²</th>
+                                <th class="p-2 border border-emerald-700">Throw #</th>
+                                <th class="p-2 border border-emerald-700">Daisies/m²</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-emerald-900/50">
+                            <tr><td class="p-2 border border-emerald-700">1</td><td class="p-2 border border-emerald-700">20</td><td class="p-2 border border-emerald-700">6</td><td class="p-2 border border-emerald-700">16</td></tr>
+                            <tr><td class="p-2 border border-emerald-700">2</td><td class="p-2 border border-emerald-700">21</td><td class="p-2 border border-emerald-700">7</td><td class="p-2 border border-emerald-700">20</td></tr>
+                            <tr><td class="p-2 border border-emerald-700">3</td><td class="p-2 border border-emerald-700">18</td><td class="p-2 border border-emerald-700">8</td><td class="p-2 border border-emerald-700">21</td></tr>
+                            <tr><td class="p-2 border border-emerald-700">4</td><td class="p-2 border border-emerald-700">20</td><td class="p-2 border border-emerald-700">9</td><td class="p-2 border border-emerald-700">19</td></tr>
+                            <tr><td class="p-2 border border-emerald-700">5</td><td class="p-2 border border-emerald-700">16</td><td class="p-2 border border-emerald-700">10</td><td class="p-2 border border-emerald-700">19</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <p class="font-bold">1. Calculate the Average (per 1m²):</p>
+                        <input type="number" id="calc-avg" class="bg-emerald-800 border-2 border-emerald-600 rounded-lg p-2 w-32 outline-none focus:border-emerald-300" placeholder="?">
+                        
+                        <p class="font-bold">2. Estimate Total Daisies (Area = 500m²):</p>
+                        <input type="number" id="calc-total" class="bg-emerald-800 border-2 border-emerald-600 rounded-lg p-2 w-32 outline-none focus:border-emerald-300" placeholder="?">
+                    </div>
+                    <div class="flex flex-col justify-center items-center bg-emerald-800 rounded-xl p-4">
+                        <button onclick="checkSampling()" class="bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-2 px-6 rounded-full transition">Submit Calculation</button>
+                        <p id="sampling-feedback" class="mt-3 font-bold"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                <div class="p-4 bg-white rounded-xl shadow-sm border border-emerald-100">
+                    <div class="text-2xl mb-2">🎲</div>
+                    <h5 class="font-bold text-sm">Why random?</h5>
+                    <p class="text-xs text-emerald-600 mt-1">To avoid bias in selection.</p>
+                </div>
+                <div class="p-4 bg-white rounded-xl shadow-sm border border-emerald-100">
+                    <div class="text-2xl mb-2">🔁</div>
+                    <h5 class="font-bold text-sm">Why repeat?</h5>
+                    <p class="text-xs text-emerald-600 mt-1">To make the results more reliable.</p>
+                </div>
+                <div class="p-4 bg-white rounded-xl shadow-sm border border-emerald-100">
+                    <div class="text-2xl mb-2">🔍</div>
+                    <h5 class="font-bold text-sm">Why sample?</h5>
+                    <p class="text-xs text-emerald-600 mt-1">Impossible to count every single one.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plenary Cloze Paragraph -->
+        <section class="lesson-card p-8 bg-emerald-900 text-white">
+            <h2 class="text-3xl font-bold mb-6 text-emerald-300 text-center">Plenary: Summary Check</h2>
+            <div id="cloze-paragraph" class="leading-relaxed space-y-4">
+                <p>
+                    An <input type="text" data-ans="ecosystem" class="cloze-input"> is the community of species and their <input type="text" data-ans="interactions" class="cloze-input"> with the living and non-living part of the environment. The non-living part of the ecosystem are the <input type="text" data-ans="abiotic" class="cloze-input"> factors. Examples are temperature, soil and <input type="text" data-ans="water" class="cloze-input">. The place where an organism lives is the <input type="text" data-ans="habitat" class="cloze-input"> and the role it plays is the <input type="text" data-ans="niche" class="cloze-input">.
+                </p>
+                <p>
+                    The number of organisms of the same species is a <input type="text" data-ans="population" class="cloze-input"> and a community is made up of <input type="text" data-ans="different" class="cloze-input"> populations.
+                </p>
+                <p>
+                    To get an estimate of the organisms in an ecosystem they are sampled. Examples of sampling techniques are using quadrat, pooter, pitfall trap and <input type="text" data-ans="transect" class="cloze-input">. When using a quadrat to sample a field it is thrown <input type="text" data-ans="randomly" class="cloze-input">. The number of organisms per m² is counted and the process is <input type="text" data-ans="repeated" class="cloze-input">. The <input type="text" data-ans="average" class="cloze-input"> number of organisms is calculated which is <input type="text" data-ans="multiplied" class="cloze-input"> by the area of the field to estimate the number of the organisms.
+                </p>
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-emerald-800 flex flex-col items-center">
+                <p class="text-xs text-emerald-300 mb-4 italic">Keywords: niche, different, ecosystem, multiplied, transect, average, population, interactions, water, abiotic, habitat, repeated, randomly</p>
+                <button onclick="checkCloze()" class="bg-emerald-500 hover:bg-emerald-400 px-10 py-3 rounded-full font-bold transition shadow-lg">Submit Final Check</button>
+                <div id="cloze-feedback" class="mt-4 text-xl font-bold text-emerald-300 h-6"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto mt-16 py-8 text-center text-emerald-600 border-t border-emerald-200">
+        <p>© 2021 - Biology Interactive Series: Ecosystems & Sampling</p>
+    </footer>
+
+    <script>
+        // Sorting Game
+        function sortItem(btn, type) {
+            const feedback = document.getElementById('sort-feedback');
+            if (type === 'abiotic') {
+                btn.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-800');
+                feedback.innerText = "✓ Correct! Abiotic factors are non-living.";
+                feedback.className = "mt-3 text-sm font-bold text-amber-600";
+            } else {
+                btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
+                feedback.innerText = "Correct! Biotic factors are living organisms.";
+                feedback.className = "mt-3 text-sm font-bold text-emerald-600";
+            }
+            btn.onclick = null;
+        }
+
+        // Matching Logic
+        const terms = [
+            { term: "Environment", def: "All the conditions that surround a living organism" },
+            { term: "Habitat", def: "A place where an organism lives" },
+            { term: "Population", def: "All members of a species living in a habitat" },
+            { term: "Community", def: "The population of all different species living in a habitat" },
+            { term: "Ecosystem", def: "A community of organisms and their interactions with living and non-living parts" }
+        ];
+
+        function initMatching() {
+            const container = document.getElementById('matching-container');
+            const shuffledDefs = [...terms].map(t => t.def).sort(() => Math.random() - 0.5);
+            
+            terms.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = "flex flex-col md:flex-row items-center gap-4 bg-white p-3 rounded-xl shadow-sm border border-emerald-100";
+                div.innerHTML = `
+                    <div class="w-full md:w-40 font-bold text-emerald-800">${item.term}</div>
+                    <div class="flex-1 w-full">
+                        <select id="term-match-${i}" class="w-full p-2 rounded-lg border border-emerald-200 text-sm matching-select bg-emerald-50 focus:outline-none focus:border-emerald-500">
+                            <option value="">Select definition...</option>
+                            ${shuffledDefs.map(d => `<option value="${d}">${d}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function checkTerminologies() {
+            let score = 0;
+            terms.forEach((item, i) => {
+                const select = document.getElementById(`term-match-${i}`);
+                if (select.value === item.def) {
+                    select.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                    select.classList.remove('bg-red-50', 'border-red-500');
+                    score++;
+                } else {
+                    select.classList.add('bg-red-50', 'border-red-500');
+                    select.classList.remove('bg-green-100', 'border-green-500');
+                }
+            });
+            const feedback = document.getElementById('matching-feedback');
+            feedback.innerText = `Score: ${score} / ${terms.length}`;
+            feedback.className = `mt-4 font-bold text-lg ${score === terms.length ? 'text-green-600' : 'text-orange-600'}`;
+        }
+
+        // Sampling Logic
+        function checkSampling() {
+            const avg = parseInt(document.getElementById('calc-avg').value);
+            const total = parseInt(document.getElementById('calc-total').value);
+            const feedback = document.getElementById('sampling-feedback');
+            
+            const correctAvg = 19;
+            const correctTotal = 9500;
+
+            let resultMsg = "";
+            if (avg === correctAvg && total === correctTotal) {
+                resultMsg = "🌟 Perfect calculation!";
+                feedback.className = "mt-3 font-bold text-emerald-300";
+            } else if (avg === correctAvg) {
+                resultMsg = "Average is correct! Now check: Estimate = Average × Total Area (500).";
+                feedback.className = "mt-3 font-bold text-yellow-300 text-xs";
+            } else {
+                resultMsg = "Try again. Sum of throws is 190, divide by 10 throws.";
+                feedback.className = "mt-3 font-bold text-red-300 text-xs";
+            }
+            feedback.innerText = resultMsg;
+        }
+
+        // Cloze Paragraph Logic
+        function checkCloze() {
+            const inputs = document.querySelectorAll('.cloze-input');
+            let correctCount = 0;
+            
+            inputs.forEach(input => {
+                const val = input.value.trim().toLowerCase();
+                const ans = input.dataset.ans.toLowerCase();
+                if (val === ans) {
+                    input.style.backgroundColor = "#065f46";
+                    input.style.borderColor = "#34d399";
+                    correctCount++;
+                } else {
+                    input.style.backgroundColor = "#7f1d1d";
+                    input.style.borderColor = "#f87171";
+                }
+            });
+
+            const feedback = document.getElementById('cloze-feedback');
+            feedback.innerText = `Final Score: ${correctCount} / ${inputs.length}`;
+        }
+
+        // Initialize components
+        window.onload = function() {
+            initMatching();
+            // Styling for cloze inputs
+            document.querySelectorAll('.cloze-input').forEach(input => {
+                input.className = "bg-emerald-800 border-b border-emerald-500 w-24 mx-1 px-1 text-center outline-none focus:border-emerald-300 text-emerald-100 transition-colors duration-500";
+            });
+        };
+    </script>
+</body>
+</html>
